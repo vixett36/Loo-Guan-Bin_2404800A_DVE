@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Smiggle Product Page</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      display: flex; 
+      height: 100vh;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    .model-container {
+      flex: 1;
+      display: flex;
+      background-color: #ffffff;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      --poster-color: transparent;
+    }
+
+    .shop-panel {
+      width: 400px;
+      background: white;
+      border-left: 1px solid #eee;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .brand-tag { color: #ff0080; font-weight: bold; font-size: 12px; }
+    h1 { margin: 5px 0; font-size: 28px; color: #333; }
+    .price { font-size: 22px; font-weight: 600; color: #444; }
+    label { display: block; font-size: 11px; color: #999; font-weight: bold; margin-bottom: 10px; }
+
+    .variant-flex { display: flex; gap: 12px; }
+    .swatch { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #eee; cursor: pointer; }
+    .v1 { background-color: #d1b3ff; }
+    .v2 { background-color: #111; }
+    .v3 { background-color: #ff0080; }
+
+    /* SMIGGLE ROUNDED BUTTONS */
+    .angle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .angle-grid button { 
+      background: white; 
+      border: 1px solid #ddd; 
+      padding: 10px; 
+      cursor: pointer; 
+      font-size: 12px;
+      border-radius: 20px; /* Rounded corners */
+      transition: 0.2s;
+    }
+    .angle-grid button:hover { background: #f0f0f0; border-color: #ff0080; }
+
+    .btn-play { 
+      width: 100%; 
+      background: #00b2e3; 
+      color: white; 
+      border: none; 
+      padding: 18px; 
+      font-weight: bold; 
+      cursor: pointer; 
+      margin-bottom: 10px;
+      border-radius: 30px; /* Pill shape */
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-pause { 
+      width: 100%; 
+      background: white; 
+      border: 1px solid #333; 
+      padding: 10px; 
+      cursor: pointer;
+      border-radius: 30px; /* Pill shape */
+    }
+
+    .Hotspot {
+      background: #fff; border-radius: 50%; border: 2px solid #ff0080; width: 20px; height: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1); cursor: pointer;
+    }
+    .HotspotAnnotation {
+      visibility: hidden; position: absolute; left: 25px; top: 50%; transform: translateY(-50%);
+      background: white; padding: 6px 12px; border-radius: 15px; /* Rounded annotation */
+      font-size: 13px; font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2); white-space: nowrap; color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="model-container">
+    <model-viewer id="gear" 
+      src="Test nla.glb" 
+      ar ar-modes="webxr scene-viewer quick-look" 
+      camera-controls 
+      tone-mapping="neutral" 
+      shadow-intensity="1" 
+      auto-rotate
+      camera-orbit="0deg 75deg 0.15m" 
+      min-field-of-view="45deg">
+      
+      <button class="Hotspot" slot="hotspot1" data-surface="2 0 440 461 462 0.663 0.307 0.030" onMouseOver="toggleHotspot('hotspot1', true)" onMouseOut="toggleHotspot('hotspot1', false)">
+        <div class="HotspotAnnotation" id="hotspot1">Cap</div>
+      </button>
+      
+      <button class="Hotspot" slot="hotspot2" data-surface="4 0 2211 2212 2213 0.168 0.744 0.088" onMouseOver="toggleHotspot('hotspot2', true)" onMouseOut="toggleHotspot('hotspot2', false)">
+        <div class="HotspotAnnotation" id="hotspot2">Body</div>
+      </button>
+
+      <button class="Hotspot" slot="hotspot3" data-surface="3 0 1020 1021 1022 0.062 0.528 0.409" onMouseOver="toggleHotspot('hotspot3', true)" onMouseOut="toggleHotspot('hotspot3', false)">
+        <div class="HotspotAnnotation" id="hotspot3">Right Petal</div>
+      </button>
+
+      <button class="Hotspot" slot="hotspot4" data-surface="1 0 1068 1069 1070 0.555 0.314 0.131" onMouseOver="toggleHotspot('hotspot4', true)" onMouseOut="toggleHotspot('hotspot4', false)">
+        <div class="HotspotAnnotation" id="hotspot4">Left Petal</div>
+      </button>
+
+      <button class="Hotspot" slot="hotspot5" data-surface="0 0 118 33 95 0.712 0.277 0.011" onMouseOver="toggleHotspot('hotspot5', true)" onMouseOut="toggleHotspot('hotspot5', false)">
+        <div class="HotspotAnnotation" id="hotspot5">Bottom</div>
+      </button>
+
+      <div class="progress-bar hide" slot="progress-bar"><div class="update-bar"></div></div>
+    </model-viewer>
+  </main>
+
+  <aside class="shop-panel">
+    <div class="product-header">
+      <span class="brand-tag">SMIGGLE</span>
+      <h1>Adieu Special Edition</h1>
+      <p class="price">$75.99</p>
+    </div>
+
+    <div class="option-group">
+      <label>SELECT VARIANT</label>
+      <div class="variant-flex">
+        <button class="swatch v1" onclick="VBtn01()"></button>
+        <button class="swatch v2" onclick="VBtn02()"></button>
+        <button class="swatch v3" onclick="VBtn03()"></button>
+      </div>
+    </div>
+
+    <div class="option-group">
+      <label>VIEW ANGLES</label>
+      <div class="angle-grid">
+        <button onclick="setOrbit('-120.6deg 0.8286deg 0.15m')">Top</button>
+        <button onclick="setOrbit('90.28deg 180deg 0.15m')">Bottom</button>
+        <button onclick="setOrbit('-2.518deg 91.76deg 0.15m')">Left</button>
+        <button onclick="setOrbit('180.6deg 91.56deg 0.15m')">Right</button>
+        <button onclick="setOrbit('264.3deg 88.66deg 0.15m')">Front</button>
+        <button onclick="setOrbit('-36.94deg 57.37deg 0.15m')">Perspective</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-play" onclick="playModel()">PLAY ANIMATION</button>
+      <button class="btn-pause" onclick="pauseAnimation()">Pause</button>
+    </div>
+  </aside>
+
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+  <script>
+    const mv = document.querySelector("#gear");
+    
+    function VBtn01() { mv.variantName = "V1"; }
+    function VBtn02() { mv.variantName = "V2"; }
+    function VBtn03() { mv.variantName = "V3"; }
+    
+    function setOrbit(orbit) { mv.cameraOrbit = orbit; }
+    
+    function playModel() { mv.play({ repetitions: 0, pingpong: true }); }
+    function pauseAnimation() { mv.pause(); }
+    
+    function toggleHotspot(id, isVisible) {
+      const element = document.getElementById(id);
+      if (element) {
+        element.style.visibility = isVisible ? "visible" : "hidden";
+      }
+    }
+  </script>
+</body>
+</html>
